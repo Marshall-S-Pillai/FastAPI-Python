@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-python
+  labels:
+    app: fastapi-python
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-python
+  template:
+    metadata:
+      labels:
+        app: fastapi-python
+    spec:
+      containers:
+      - name: api
+        image: YOUR_ECR_URI/fastapi-python:latest   # Replace with your image
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 15
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"

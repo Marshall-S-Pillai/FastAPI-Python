@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-python
+spec:
+  type: LoadBalancer
+  selector:
+    app: fastapi-python
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
